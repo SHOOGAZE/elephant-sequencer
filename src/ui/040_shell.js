@@ -2,12 +2,18 @@
 const TABS=[['play','PADS'],['seq','SEQ'],['sound','SAMPLE'],['mix','MIX'],['fx','FX'],['smpl','WAVE'],['sys','SYS']];
 /* interface level: simple (no FX tab, p-locks, mod strip), full, or seq (simple without the pads tab) */
 U.ui=(()=>{try{const v=localStorage.getItem('elephant-ui');return v==='full'||v==='seq'?v:'simple'}catch(e){return 'simple'}})();
+/* iOS Safari can keep stale hit-testing for blocks that were just un-hidden (a level change): force a layer and layout refresh, now and again once the sheet has finished closing */
+function kickLayout() {
+  function go() { ['#views', '#app', '#tabs', '.nav', '.main'].forEach(function (s) { var e = document.querySelector(s); if (!e) return; e.style.transform = 'translateZ(0)'; void e.offsetHeight; e.style.transform = ''; }); try { window.dispatchEvent(new Event('resize')); } catch (x) { } }
+  go(); requestAnimationFrame(go); setTimeout(go, 450);
+}
 function applyUi(){document.body.classList.toggle('simple',U.ui!=='full');document.body.classList.toggle('seqonly',U.ui==='seq')}
 function setUi(v){
   U.ui=v;try{localStorage.setItem('elephant-ui',v)}catch(e){}
-  applyUi();SFN=v==='full'?SFN_ALL:SFN_ALL.slice(0,6);
+  applyUi();U.fxRoot=null;SFN=v==='full'?SFN_ALL:SFN_ALL.slice(0,6);
   if(v!=='full'){U.page=Math.min(U.page||0,1);U.lockStep=-1;U.lockOpen=false}
   if(v!=='full'&&U.tab==='fx')go('mix');else if(v==='seq'&&U.tab==='play')go('seq');else renderTab();
+  kickLayout();
 }
 let btnPlay,btnRec,btnFill,btnMet,bpmNum,scope,sc2,anBuf;
 function buildShell(){

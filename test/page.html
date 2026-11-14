@@ -2268,12 +2268,18 @@ function setBpm(v){P().bpm=clamp(Math.round(v),50,220);syncTransport();fxChanged
 const TABS=[['play','PADS'],['seq','SEQ'],['sound','SAMPLE'],['mix','MIX'],['fx','FX'],['smpl','WAVE'],['sys','SYS']];
 /* interface level: simple (no FX tab, p-locks, mod strip), full, or seq (simple without the pads tab) */
 U.ui=(()=>{try{const v=localStorage.getItem('elephant-ui');return v==='full'||v==='seq'?v:'simple'}catch(e){return 'simple'}})();
+/* iOS Safari can keep stale hit-testing for blocks that were just un-hidden (a level change): force a layer and layout refresh, now and again once the sheet has finished closing */
+function kickLayout() {
+  function go() { ['#views', '#app', '#tabs', '.nav', '.main'].forEach(function (s) { var e = document.querySelector(s); if (!e) return; e.style.transform = 'translateZ(0)'; void e.offsetHeight; e.style.transform = ''; }); try { window.dispatchEvent(new Event('resize')); } catch (x) { } }
+  go(); requestAnimationFrame(go); setTimeout(go, 450);
+}
 function applyUi(){document.body.classList.toggle('simple',U.ui!=='full');document.body.classList.toggle('seqonly',U.ui==='seq')}
 function setUi(v){
   U.ui=v;try{localStorage.setItem('elephant-ui',v)}catch(e){}
-  applyUi();SFN=v==='full'?SFN_ALL:SFN_ALL.slice(0,6);
+  applyUi();U.fxRoot=null;SFN=v==='full'?SFN_ALL:SFN_ALL.slice(0,6);
   if(v!=='full'){U.page=Math.min(U.page||0,1);U.lockStep=-1;U.lockOpen=false}
   if(v!=='full'&&U.tab==='fx')go('mix');else if(v==='seq'&&U.tab==='play')go('seq');else renderTab();
+  kickLayout();
 }
 let btnPlay,btnRec,btnFill,btnMet,bpmNum,scope,sc2,anBuf;
 function buildShell(){
@@ -3060,7 +3066,7 @@ function fxViz(cv,name,v){
   c.globalAlpha=1;
 }
 R.fx=function(){
-  const root=U.fxRoot&&U.fxRoot.isConnected?U.fxRoot:$('#s-fx');root.replaceChildren();const name=U.fxTab,defs=FXD.FXDEF[name],vals=P().fx[name],dflt=FXD.defaultFx()[name];
+  const root=U.ui!=='full'&&U.fxRoot&&U.fxRoot.isConnected?U.fxRoot:$('#s-fx');root.replaceChildren();const name=U.fxTab,defs=FXD.FXDEF[name],vals=P().fx[name],dflt=FXD.defaultFx()[name];
   const cv=h('canvas',{class:'fxviz'}),draw=()=>{if(cv.isConnected)fxViz(cv,name,vals)};U.fxDraw=draw;U.fxLive=name==='comp'?draw:null;const fxOff=P().fx.off||(P().fx.off={});requestAnimationFrame(draw);
   const tabs=h('div',{class:'fxtabs'},FXD.FX_ORDER.map(n=>h('button',{class:'chip'+(n===name?' on':'')+(fxOff[n]?' fxo':''),text:FXD.FX_TITLE[n],onclick:()=>{U.fxTab=n;vib(6);R.fx()}})));
   const knobs=h('div',{class:'kgrid'},defs.map((d,i)=>Knob({

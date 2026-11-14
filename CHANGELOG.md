@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Unified OLED panel (caption, dot-matrix name with Cyrillic, scope) shared by GRAINS, ELEPHANT and BEHEMOTH.
+- Fixed: after switching SIMPLE to ADVANCED the FX tab stayed empty until you visited another page (the effects were drawn into the old mixer slot).
 
 ## 1.1.0 (2026-11-13)
 

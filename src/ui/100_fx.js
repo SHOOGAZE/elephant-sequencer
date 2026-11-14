@@ -48,7 +48,7 @@ function fxViz(cv,name,v){
   c.globalAlpha=1;
 }
 R.fx=function(){
-  const root=U.fxRoot&&U.fxRoot.isConnected?U.fxRoot:$('#s-fx');root.replaceChildren();const name=U.fxTab,defs=FXD.FXDEF[name],vals=P().fx[name],dflt=FXD.defaultFx()[name];
+  const root=U.ui!=='full'&&U.fxRoot&&U.fxRoot.isConnected?U.fxRoot:$('#s-fx');root.replaceChildren();const name=U.fxTab,defs=FXD.FXDEF[name],vals=P().fx[name],dflt=FXD.defaultFx()[name];
   const cv=h('canvas',{class:'fxviz'}),draw=()=>{if(cv.isConnected)fxViz(cv,name,vals)};U.fxDraw=draw;U.fxLive=name==='comp'?draw:null;const fxOff=P().fx.off||(P().fx.off={});requestAnimationFrame(draw);
   const tabs=h('div',{class:'fxtabs'},FXD.FX_ORDER.map(n=>h('button',{class:'chip'+(n===name?' on':'')+(fxOff[n]?' fxo':''),text:FXD.FX_TITLE[n],onclick:()=>{U.fxTab=n;vib(6);R.fx()}})));
   const knobs=h('div',{class:'kgrid'},defs.map((d,i)=>Knob({
