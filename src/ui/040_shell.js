@@ -32,7 +32,7 @@ function buildShell(){
   bpmNum.addEventListener('pointerup',()=>{bd=false});bpmNum.addEventListener('pointercancel',()=>{bd=false});
   scope=h('canvas');sc2=scope.getContext('2d');
   const top=h('div',{class:'top'},
-    h('div',{class:'brandrow'},h('div',{class:'logo',text:'ELEPHANT'}),h('button',{class:'btn tsys','aria-label':'System settings',onclick:()=>go('sys')},h('i'),h('i'),h('i'),h('span',{text:'SYS'}))),
+    h('div',{class:'brandrow'},h('div',{class:'logo',text:'ELEPHANT'}),h('button',{class:'btn tsys','aria-label':'Menu: system settings',onclick:()=>{if(U.tab==='sys')go(U.backTab&&U.backTab!=='sys'?U.backTab:'play');else{U.backTab=U.tab;go('sys')}}},h('i'),h('i'),h('i'),h('span',{text:'SYS'}))),
     h('div',{class:'oled'},h('div',{},h('div',{class:'l1',id:'ol1'}),h('div',{class:'l2',id:'ol2'}),h('div',{class:'l3',id:'ol3'})),scope),
     h('div',{class:'tr'},btnPlay,btnRec,btnFill,btnMet,h('div',{class:'bpm'},h('button',{text:'-',onclick:()=>setBpm(P().bpm-BPM_STEP),'aria-label':'Slower'}),bpmNum,h('button',{text:'+',onclick:()=>setBpm(P().bpm+BPM_STEP),'aria-label':'Faster'}))),
     h('div',{class:'pr'},btnPat=h('button',{class:'btn patb','aria-label':'Patterns',onclick:openPatSheet}),h('button',{class:'btn tmore','aria-label':'More controls',text:'\u22EF',onclick:e=>{const tp=e.currentTarget.closest('.top');tp.classList.toggle('more');vib(6)}}),mvol=h('div',{class:'mvol'},h('span',{text:'VOL'}),HFader(()=>P().vol==null?1:P().vol,v=>{P().vol=v;fxChanged();oled('VOL '+Math.round(v*100)+'%','MASTER');dirty()})),icoBtn('chip hist tx','Undo',undo,'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>'),icoBtn('chip hist tx','Redo',redo,'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg>')));
@@ -76,7 +76,7 @@ function fsToggle(v){const o=v==null?!document.body.classList.contains('fsopen')
 function go(tab){killStepPops();{const cur=document.querySelector('.screen.on');if(cur){U.scr=U.scr||{};U.scr[cur.id]=cur.scrollTop}}
   /* arriving on PLAY from another tab: synth and FM tracks open the keys, drums and samples the pads (not on a phone held sideways, where keys fill the screen) */
   U.tab=tab;fsApply();document.body.classList.remove('fsopen');
-  document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.tab===(tab==='smpl'?'sound':tab);b.classList.toggle('on',on);b.setAttribute('role','tab');b.setAttribute('aria-selected',on?'true':'false')});
+  document.querySelectorAll('.tsys').forEach(b=>b.classList.toggle('on',tab==='sys'));document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.tab===(tab==='smpl'?'sound':tab);b.classList.toggle('on',on);b.setAttribute('role','tab');b.setAttribute('aria-selected',on?'true':'false')});
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+tab));
   renderTab();
   {const s=document.getElementById('s-'+tab),y=(U.scr||{})[s.id]||0;if(y){s.scrollTop=y;requestAnimationFrame(()=>{s.scrollTop=y})}}

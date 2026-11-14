@@ -17,8 +17,9 @@ Phone held sideways (the main way to play): PADS, SEQ, SAMPLE and MIX, the menu 
   <img src="screenshots/04-mixer-landscape.png" width="49%" alt="Mixer on a tablet: all 16 channels in two rows, master on the left">
 </p>
 <p>
-  <img src="screenshots/07-menu-landscape.png" width="49%" alt="Menu drawer: BPM, pattern, undo and the tabs">
+  <img src="screenshots/07-menu-landscape.png" width="49%" alt="Phone held sideways: menu drawer with BPM, pattern, undo and the tabs">
   <img src="screenshots/06-sequencer-tablet.png" width="49%" alt="Sequencer on a tablet">
+  <img src="screenshots/15-desktop-pads.png" width="49%" alt="Desktop: header bar with transport and menu, tabs in the rail">
 </p>
 
 Phone upright: PADS, SEQ, SAMPLE with its filter page, the wave pool, MIX, FX and the ≡ system page. Transport and tab bar stay in place, the screen scrolls.

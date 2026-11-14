@@ -1156,6 +1156,36 @@ body:not(.fsopen) .top .oled canvas{width:112px;height:40px;margin:0;align-self:
 @media (max-width:360px){body:not(.fsopen) .top .oled{grid-template-columns:minmax(0,1fr) 72px}body:not(.fsopen) .top .oled canvas{width:72px}}
 .oled .dotcv{align-self:flex-start!important;margin:0!important}
 
+/* ===== tablet and desktop held sideways: the same shell as BEHEMOTH and GRAINS. A header bar (logo, transport, pattern, menu), the display strip under it, a rail with the tabs only. The menu button opens SYS (press again to go back). ===== */
+body.fs.fsrail .fsstrip>.fsb:not(.fspanelbtn), body.fs.fsrail .fsstrip .fsinfo, body.fs.fsrail .fsmenu{display:none!important}
+body.fs.fsrail .fsstrip{top:12px;left:auto;right:calc(max(8px,env(safe-area-inset-right,0px)) + 56px);flex-direction:row}
+body.fs.fsrail .top{display:grid!important;position:fixed;z-index:40;left:0;right:0;top:0;width:auto;bottom:auto;overflow:visible;
+  grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-rows:44px 56px;align-items:center;gap:8px 10px;
+  padding:8px max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));background:var(--body);border:0}
+body.fs.fsrail .brandrow{display:contents}
+body.fs.fsrail .logo{grid-column:1;grid-row:1;font:700 17px var(--font-ui);letter-spacing:.3em;padding-right:10px}
+body.fs.fsrail .tr{grid-column:2;grid-row:1;display:flex;gap:6px;align-items:stretch}
+body.fs.fsrail .tr .btn{min-height:40px;min-width:56px}
+body.fs.fsrail .tr .bpm{grid-column:auto;display:grid;grid-template-columns:34px 64px 34px;min-height:40px}
+body.fs.fsrail .pr{grid-column:3;grid-row:1;display:flex;gap:6px;align-items:center;min-width:0}
+body.fs.fsrail .pr .patb{min-height:40px;min-width:70px}
+body.fs.fsrail .pr .tmore{display:none}
+body.fs.fsrail .pr .mvol{display:flex;flex:1 1 140px;max-width:240px;min-width:90px}
+body.fs.fsrail .pr .hist{min-height:40px;min-width:44px}
+body.fs.fsrail .brandrow .tsys{grid-column:5;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:48px;height:40px;min-width:48px;padding:0}
+body.fs.fsrail .brandrow .tsys i{display:block}
+body.fs.fsrail .brandrow .tsys span{display:none}
+body.fs.fsrail .tsys.on{background:var(--text);color:#0a0a0a}
+body.fs.fsrail .tsys.on i{background:#0a0a0a}
+body.fs.fsrail .top .oled{grid-column:1/-1;grid-row:2;height:56px}
+body.fs.fsrail #app{padding:122px 0 max(8px,env(safe-area-inset-bottom,0px)) calc(max(10px,env(safe-area-inset-left,0px)) + 124px)}
+body.fs.fsrail .nav, body.fs.fsrail.fsopen .nav{top:122px}
+body.fs.fsrail .nav .navsys{display:none!important}
+body.fs.fsrail .fsscrim{display:none!important}
+body.fs.fsrail .fsstrip{top:8px}
+body.fs.fsrail .fsstrip .fspanelbtn{width:48px;height:40px;min-width:48px;border-radius:3px}
+body.fs.fsrail.fsseq .pr{padding-right:60px}
+
 </style>
 <div id="app"></div>
 <script>
@@ -2298,7 +2328,7 @@ function buildShell(){
   bpmNum.addEventListener('pointerup',()=>{bd=false});bpmNum.addEventListener('pointercancel',()=>{bd=false});
   scope=h('canvas');sc2=scope.getContext('2d');
   const top=h('div',{class:'top'},
-    h('div',{class:'brandrow'},h('div',{class:'logo',text:'ELEPHANT'}),h('button',{class:'btn tsys','aria-label':'System settings',onclick:()=>go('sys')},h('i'),h('i'),h('i'),h('span',{text:'SYS'}))),
+    h('div',{class:'brandrow'},h('div',{class:'logo',text:'ELEPHANT'}),h('button',{class:'btn tsys','aria-label':'Menu: system settings',onclick:()=>{if(U.tab==='sys')go(U.backTab&&U.backTab!=='sys'?U.backTab:'play');else{U.backTab=U.tab;go('sys')}}},h('i'),h('i'),h('i'),h('span',{text:'SYS'}))),
     h('div',{class:'oled'},h('div',{},h('div',{class:'l1',id:'ol1'}),h('div',{class:'l2',id:'ol2'}),h('div',{class:'l3',id:'ol3'})),scope),
     h('div',{class:'tr'},btnPlay,btnRec,btnFill,btnMet,h('div',{class:'bpm'},h('button',{text:'-',onclick:()=>setBpm(P().bpm-BPM_STEP),'aria-label':'Slower'}),bpmNum,h('button',{text:'+',onclick:()=>setBpm(P().bpm+BPM_STEP),'aria-label':'Faster'}))),
     h('div',{class:'pr'},btnPat=h('button',{class:'btn patb','aria-label':'Patterns',onclick:openPatSheet}),h('button',{class:'btn tmore','aria-label':'More controls',text:'\u22EF',onclick:e=>{const tp=e.currentTarget.closest('.top');tp.classList.toggle('more');vib(6)}}),mvol=h('div',{class:'mvol'},h('span',{text:'VOL'}),HFader(()=>P().vol==null?1:P().vol,v=>{P().vol=v;fxChanged();oled('VOL '+Math.round(v*100)+'%','MASTER');dirty()})),icoBtn('chip hist tx','Undo',undo,'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>'),icoBtn('chip hist tx','Redo',redo,'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg>')));
@@ -2342,7 +2372,7 @@ function fsToggle(v){const o=v==null?!document.body.classList.contains('fsopen')
 function go(tab){killStepPops();{const cur=document.querySelector('.screen.on');if(cur){U.scr=U.scr||{};U.scr[cur.id]=cur.scrollTop}}
   /* arriving on PLAY from another tab: synth and FM tracks open the keys, drums and samples the pads (not on a phone held sideways, where keys fill the screen) */
   U.tab=tab;fsApply();document.body.classList.remove('fsopen');
-  document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.tab===(tab==='smpl'?'sound':tab);b.classList.toggle('on',on);b.setAttribute('role','tab');b.setAttribute('aria-selected',on?'true':'false')});
+  document.querySelectorAll('.tsys').forEach(b=>b.classList.toggle('on',tab==='sys'));document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.tab===(tab==='smpl'?'sound':tab);b.classList.toggle('on',on);b.setAttribute('role','tab');b.setAttribute('aria-selected',on?'true':'false')});
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+tab));
   renderTab();
   {const s=document.getElementById('s-'+tab),y=(U.scr||{})[s.id]||0;if(y){s.scrollTop=y;requestAnimationFrame(()=>{s.scrollTop=y})}}
