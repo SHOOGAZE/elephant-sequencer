@@ -1,5 +1,9 @@
 import json
 R=[
+["The 16 trigs of the selected track. Tap to switch one on, tap a lit trig to edit it, hold for quick parameters. VEL draws velocities.", "16 тригов выбранного трека. Тапни, чтобы включить, тапни горящий триг, чтобы править, удерживай для быстрых параметров. VEL рисует громкость."],
+["Pick a track 1-16. Hold a track number for MUTE and SOLO.", "Выбери трек 1–16. Удерживай номер трека: MUTE и SOLO."],
+["VIBRATION ON", "ВИБРАЦИЯ ВКЛ"],
+["VIBRATION OFF", "ВИБРАЦИЯ ВЫКЛ"],
 ["SELECTED", "ВЫБРАН"],
 ["DOUBLE", "УДВОИТЬ"],
 ["STEPS", "ШАГИ"],
