@@ -3,22 +3,15 @@ import asyncio
 from playwright.async_api import async_playwright
 import os
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
-os.makedirs(D+'screenshots',exist_ok=True)
-S=[('01-pads-landscape',874,402,'play',3,''),
-   ('02-sequencer-landscape',874,402,'seq',3,"GRUI.U.tr=0"),
-   ('03-sample-wave-landscape',874,402,'sound',3,"GRUI.U.tr=5;GRUI.renderTab()"),
-   ('04-mixer-landscape',1180,820,'mix',3,''),
-   ('05-pads-portrait',390,844,'play',3,''),
-   ('06-sequencer-tablet',1366,1024,'seq',3,''),
-   ('08-sequencer-portrait',390,844,'seq',3,''),
-   ('09-sample-portrait',390,844,'sound',3,"GRUI.U.tr=5;GRUI.renderTab()"),
-   ('10-mixer-portrait',390,844,'mix',3,''),
-   ('11-fx-portrait',390,844,'fx',3,''),
-   ('12-wave-portrait',390,844,'smpl',3,''),
-   ('13-sample-filter-portrait',390,844,'sound',3,"GRUI.U.tr=5;GRUI.U.page=1;GRUI.renderTab()"),
-   ('14-system-portrait',390,844,'sys',3,''),
-   ('15-desktop-pads',1600,900,'play',3,''),
-   ('07-menu-landscape',874,402,'play',3,"document.querySelector('.fsmenu').click()")]
+import shutil
+shutil.rmtree(D+'screenshots',ignore_errors=True);os.makedirs(D+'screenshots',exist_ok=True)
+S=[('pads-portrait',390,844,'play',3,''),
+   ('sequencer-portrait',390,844,'seq',3,''),
+   ('sample-portrait',390,844,'sound',3,"GRUI.U.tr=5;GRUI.renderTab()"),
+   ('mixer-portrait',390,844,'mix',3,''),
+   ('sequencer-landscape',874,402,'seq',3,"GRUI.U.tr=0"),
+   ('tablet-portrait',820,1180,'seq',3,''),
+   ('tablet-landscape',1180,820,'mix',3,'')]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch()

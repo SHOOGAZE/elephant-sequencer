@@ -9,7 +9,7 @@ def parts(folder):
 # engine and UI are written as ordered parts (src/engine/NNN_name.js, src/ui/NNN_name.js) that share one scope, so each part is wrapped here
 eng="'use strict';\n/* ELEPHANT engine: data model, voices, FX graph, sequencer, offline render, storage */\n(function(){\n"+parts('engine')+"})();\n"
 ui="'use strict';\n/* ELEPHANT UI */\n(function(){\n"+parts('ui')+"})();\n"
-css=open(d+'src/style.css').read();i18n=open(d+'src/i18n.js').read()
+css=open(d+'src/style.css').read()+open(d+'src/skin.css').read();i18n=open(d+'src/i18n.js').read()
 ui=ui.replace('__ICON192__',icon(192)).replace('__ICON512__',icon(512)).replace('__ICON180__',icon(180))
 body=f'''<title>ELEPHANT</title>
 <meta name="description" content="Sampler groovebox for the browser: 16 tracks, step sequencer and mixer. One HTML file, works offline.">

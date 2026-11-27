@@ -1128,7 +1128,7 @@ body.simple .ptabs .chip:nth-child(n+3), body.simple .stpop .spp:last-child{disp
 body.seqonly .nav button[data-tab="play"]{display:none!important}
 body.simple .nav{grid-template-columns:repeat(4,1fr)}
 body.seqonly .nav{grid-template-columns:repeat(3,1fr)}
-body.simple.fs.fsrail .nav, body.simple .nav.rail{grid-template-columns:none}
+body.simple.fs.fsrail .nav{grid-template-columns:none}
 .mixfx{margin-top:10px}
 
 /* seating: displays sit in a double rim, main buttons catch a thin light on top */
@@ -1189,6 +1189,81 @@ body.fs.fsrail .fsscrim{display:none!important}
 body.fs.fsrail .fsstrip{top:8px}
 body.fs.fsrail .fsstrip .fspanelbtn{width:48px;height:40px;min-width:48px;border-radius:3px}
 body.fs.fsrail.fsseq .pr{padding-right:60px}
+/* Family skin (black and white): raised keys, recessed plates, dot-matrix glass.
+   Built to be cheap to paint on a phone: no blurred shadows on repeated controls, no filters, no glow blur, no overlay layers. */
+/* one backdrop for the whole page, so nothing shows as a frame around the app */
+html{background:#0b0b0d}
+body{background:linear-gradient(#141417,#0b0b0d 360px) no-repeat #0b0b0d}
+#app{background:none}
+.btn,.chip,.tk,.gc,.tsys,.pbtn,.sitem,.nav button.on{border:0;border-radius:6px}
+.btn,.chip,.tk,.tsys,.sitem{background:linear-gradient(#222227,#151518);color:#e6e3dc;box-shadow:inset 0 1px 0 #ffffff1a,0 2px 0 #000}
+.btn:active,.chip:active,.tk:active,.tsys:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #ffffff0e,0 1px 0 #000}
+.plate{background:linear-gradient(#101013,#0c0c0e);border-radius:12px;box-shadow:inset 0 0 0 1px #1d1d22,inset 0 2px 6px #000a}
+.plate>h3,.plate>.plbl{letter-spacing:.24em;color:#8c8881}
+.oled{background:repeating-linear-gradient(0deg,#0000 0 2px,#00000026 2px 3px),radial-gradient(120% 140% at 30% 0%,#1c1c20,#08080a 70%);border-radius:9px;box-shadow:inset 0 0 0 1px #000,0 0 0 3px #17171b,0 0 0 4px #000}
+/* trigs: a lit trig is a milky key, the beat marks stay dim */
+.gc{background:linear-gradient(#1e1e22,#131316);box-shadow:inset 0 1px 0 #ffffff12,0 2px 0 #000}
+.gc.beat{background:linear-gradient(#26262b,#17171a)}
+.gc.on{background:linear-gradient(#f3efe6,#d2cbbc);box-shadow:inset 0 1px 0 #fff,0 2px 0 #7d7666}
+.gc.on::before{background:#1a1a1d;opacity:.45}
+.gc.now{box-shadow:inset 0 0 0 2px #fff,0 2px 0 #000}
+.gc.on.now{box-shadow:inset 0 0 0 3px #1a1a1d,0 2px 0 #7d7666}
+/* more air between keys so the raised edges never touch */
+@media (max-aspect-ratio:1/1){
+ .gview.trigs{gap:7px}
+ .seqtop .tkeys{gap:6px}
+ .seqtop{gap:9px}
+ .stabs{gap:6px!important}
+}
+/* PATTERN MAP: all 16 tracks of the pattern at a glance, tap a row to pick the track */
+.pmap{flex:none;margin:14px 0 4px;border-radius:12px;background:linear-gradient(#0e0e10,#0a0a0c);box-shadow:inset 0 0 0 1px #1d1d22,inset 0 2px 6px #000a;padding:12px 10px 10px;position:relative}
+.pmap .pt{position:absolute;top:-6px;left:16px;padding:0 8px;background:#0b0b0d;font:600 9px var(--font-ui);letter-spacing:.26em;color:#77746d}
+.pmap .scr{border-radius:8px;padding:6px 7px;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000026 2px 3px),radial-gradient(120% 120% at 30% 0%,#1a1a1d,#08080a 75%);box-shadow:inset 0 0 0 1px #000,0 0 0 3px #17171b;touch-action:manipulation}
+.pmap .mr{display:grid;grid-template-columns:24px repeat(16,1fr);gap:2px;align-items:center;height:12px;margin:1px 0}
+.pmap .mr i{font:600 8px var(--font-ui);color:#6f6c66;font-style:normal;text-align:right;padding-right:4px;line-height:12px}
+.pmap .mr b{height:10px;border-radius:2px;background:#151517;box-shadow:inset 0 0 0 1px #232327}
+.pmap .mr b.q{background:#1b1b1e}
+.pmap .mr b.x{opacity:.25}
+.pmap .mr b.o{background:linear-gradient(#fff,#cfc9bc);box-shadow:none}
+.pmap .mr.sel i{color:#fff}
+.pmap .mr.sel b:not(.o){background:#26262a}
+.pmap .mr b.ph{box-shadow:inset 0 0 0 1px #fff}
+.pmap .mr b.o.ph{background:#fff;box-shadow:0 0 0 1px #000}
+.pmap .mr.mu{opacity:.4}
+@media (orientation:landscape) and (max-height:700px){.pmap{display:none}}
+/* portrait header: the menu key rode too low, hugging the screen below it. Smaller key, pulled to the top edge, clear air before the OLED */
+@media (max-aspect-ratio:1/1){
+ body:not(.fs) .top{gap:12px}
+ body:not(.fs) .brandrow{min-height:34px;align-items:flex-start;margin-top:-4px}
+ body:not(.fs) .brandrow .logo{align-self:center}
+ body:not(.fs) .brandrow .tsys{min-height:34px;min-width:52px}
+}
+/* quick number entry */
+.qnum{position:fixed;z-index:500;width:94px;height:44px;box-sizing:border-box;text-align:center;font:700 22px "Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff;background:#0a0a0c;border:0;border-radius:8px;box-shadow:inset 0 0 0 2px #f2efe8,0 8px 24px #000c;outline:none;-webkit-appearance:none;appearance:none;user-select:text;-webkit-user-select:text}
+.qt{border-bottom:1px dotted #ffffff55;cursor:text}
+/* pads and the tempo keys speak the same language as the transport keys */
+.pad{border:0;border-radius:8px;background:linear-gradient(#1f1f23,#131316);box-shadow:inset 0 1px 0 #ffffff14,0 2px 0 #000}
+.pad.beat{background:linear-gradient(#26262b,#17171a)}
+.pad.sel{background:linear-gradient(#f3efe6,#d2cbbc);color:#1a1a1d;box-shadow:inset 0 1px 0 #fff,0 2px 0 #7d7666}
+.pad.sel .pe{color:#1a1a1d}
+.pad:active{transform:translateY(1px)}
+.pad.hit{box-shadow:inset 0 1px 0 #ffffff14,0 2px 0 #000}
+.bpm{background:none;box-shadow:none;overflow:visible;grid-template-columns:32px 1fr 32px;gap:3px}
+.bpm button{border-radius:6px;background:linear-gradient(#222227,#151518);box-shadow:inset 0 1px 0 #ffffff1a,0 2px 0 #000;color:#e6e3dc}
+.bpm button:active{background:linear-gradient(#222227,#151518);transform:translateY(1px);box-shadow:inset 0 1px 0 #ffffff0e,0 1px 0 #000}
+.bpm div{background:#050505;border-radius:6px;box-shadow:inset 0 0 0 1px #1d1d22,inset 0 2px 4px #000}
+.coach{border-radius:8px;background:linear-gradient(#101013,#0c0c0e);box-shadow:inset 0 0 0 1px #2a2a30}
+.coach b{color:#8c8881;letter-spacing:.2em}
+/* one language for every key: a raised key at rest; a chosen option is dark with a light ring; milky is for lit pads, steps and keys.
+   The old per-screen rules painted the active key flat white, so they are overruled here. */
+.strip{background:linear-gradient(#101013,#0c0c0e);border-radius:8px;box-shadow:inset 0 0 0 1px #1d1d22,inset 0 2px 6px #000a}
+.strip .ms button,.strip .scb,.lkstrip button,.spp{border:0;border-radius:5px;background:linear-gradient(#222227,#151518);color:#e6e3dc;box-shadow:inset 0 1px 0 #ffffff1a,0 2px 0 #000}
+.chip.on,.plate .chip.on,.chip.or.on,.pbtn.on,.lkstrip button.on,.lkstrip button.sel.on,.strip .ms button.on,.strip .ms button.m.on,.strip .scb.on,.sitem.on,.spp.on,.btn.on,.fxon.on,.tk.sel,.pager .chip.xs.on{background:linear-gradient(#34343a,#1e1e22)!important;color:#fff!important;box-shadow:inset 0 0 0 1px #f2efe8,0 2px 0 #000!important}
+.chip.del.on{background:linear-gradient(#3a2020,#241212)!important;color:#ff9a8c!important;box-shadow:inset 0 0 0 1px #ff6a5a,0 2px 0 #000!important}
+.plate .chip:not(.on),.stabs .chip:not(.on),.ptabs .chip:not(.on),.row .chip:not(.on),.chip.grow:not(.on){background:linear-gradient(#222227,#151518);color:#e6e3dc;box-shadow:inset 0 1px 0 #ffffff1a,0 2px 0 #000}
+/* phone portrait: the STEP hint repeats the first-run tip, so the PATTERN MAP gets its room */
+@media (max-aspect-ratio:1/1) and (max-width:600px){.seqpanel .shint{display:none}}
+.btn.rec,.fsrec{color:#ff6a5a}
 
 </style>
 </head><body><div id="app"></div>
@@ -2043,6 +2118,22 @@ const U={tab:'play',tr:0,page:0,step:-1,lockStep:-1,fxTab:'delay',slot:0,kb:fals
 const A={sp:0,metro:false,ctx:null,G:null,playing:false,g:0,nextT:0,queue:[],fill:false,rec:false};
 
 /* ---------- helpers ---------- */
+/* Quick number entry: tap a counter, type the value, Enter or tap away to apply, Escape to cancel */
+function quickNum(anchor, cur, min, max, apply) {
+  var r = anchor.getBoundingClientRect(), i = document.createElement('input'), done = false;
+  i.type = 'text'; i.inputMode = 'numeric'; i.setAttribute('pattern', '[0-9]*'); i.value = Math.round(cur); i.className = 'qnum'; i.setAttribute('aria-label', 'Type a value');
+  i.style.left = Math.max(6, Math.min(innerWidth - 100, r.left + r.width / 2 - 47)) + 'px'; i.style.top = Math.max(6, r.top + r.height / 2 - 22) + 'px';
+  document.body.appendChild(i); i.focus(); i.select();
+  function fin(ok) {
+    if (done) return; done = true;
+    var v = parseFloat(String(i.value).replace(',', '.'));
+    if (ok && isFinite(v)) apply(Math.min(max, Math.max(min, Math.round(v))));
+    if (i.parentNode) i.parentNode.removeChild(i);
+  }
+  i.addEventListener('keydown', function (e) { if (e.key === 'Enter') fin(true); else if (e.key === 'Escape') fin(false); e.stopPropagation(); });
+  i.addEventListener('blur', function () { fin(true); });
+}
+
 function h(tag,props){
   const e=document.createElement(tag);
   if(props)for(const k in props){const v=props[k];
@@ -2319,17 +2410,18 @@ let btnPlay,btnRec,btnFill,btnMet,bpmNum,scope,sc2,anBuf;
 function buildShell(){
   applyUi();const app=$('#app');app.replaceChildren();
   btnPlay=h('button',{class:'btn',id:'btnplay',text:'PLAY',onclick:playToggle});
-  btnRec=h('button',{class:'btn',text:'REC',onclick:()=>{A.rec=!A.rec;syncTransport();vib(10)}});
+  btnRec=h('button',{class:'btn rec',text:'REC',onclick:()=>{A.rec=!A.rec;syncTransport();vib(10)}});
   btnFill=h('button',{class:'btn tx',text:'FILL'});
   btnMet=h('button',{class:'btn tx',text:'MET','aria-label':'Metronome',onclick:()=>{A.metro=!A.metro;syncTransport();vib(10);toast(A.metro?'METRONOME ON':'METRONOME OFF')}});
   const fon=()=>{A.fill=true;btnFill.classList.add('on')},foff=()=>{A.fill=false;btnFill.classList.remove('on')};
   btnFill.addEventListener('pointerdown',e=>{e.preventDefault();fon()});
   ['pointerup','pointercancel','pointerleave'].forEach(n=>btnFill.addEventListener(n,foff));
-  bpmNum=h('div',{},h('span',{id:'bpmv'}),h('small',{text:'BPM'}));
-  let bd=false,bx=0,b0=0;
-  bpmNum.addEventListener('pointerdown',e=>{bd=true;bx=e.clientX;b0=P().bpm;try{bpmNum.setPointerCapture(e.pointerId)}catch(x){}});
-  bpmNum.addEventListener('pointermove',e=>{if(bd)setBpm(b0+(e.clientX-bx)/4)});
-  bpmNum.addEventListener('pointerup',()=>{bd=false});bpmNum.addEventListener('pointercancel',()=>{bd=false});
+  bpmNum=h('div',{},h('span',{id:'bpmv',class:'qt'}),h('small',{text:'BPM'}));
+  let bd=false,bx=0,b0=0,bm=false;
+  /* drag sideways to change, tap to type the value */
+  bpmNum.addEventListener('pointerdown',e=>{bd=true;bm=false;bx=e.clientX;b0=P().bpm;try{bpmNum.setPointerCapture(e.pointerId)}catch(x){}});
+  bpmNum.addEventListener('pointermove',e=>{if(!bd)return;if(Math.abs(e.clientX-bx)>5)bm=true;if(bm)setBpm(b0+(e.clientX-bx)/4)});
+  bpmNum.addEventListener('pointerup',()=>{const tap=bd&&!bm;bd=false;if(tap)quickNum(bpmNum,P().bpm,50,220,setBpm)});bpmNum.addEventListener('pointercancel',()=>{bd=false});
   scope=h('canvas');sc2=scope.getContext('2d');
   const top=h('div',{class:'top'},
     h('div',{class:'brandrow'},h('div',{class:'logo',text:'ELEPHANT'}),h('button',{class:'btn tsys','aria-label':'Menu: system settings',onclick:()=>{if(U.tab==='sys')go(U.backTab&&U.backTab!=='sys'?U.backTab:'play');else{U.backTab=U.tab;go('sys')}}},h('i'),h('i'),h('i'),h('span',{text:'SYS'}))),
@@ -2661,7 +2753,7 @@ function seqGrid(){
       (cs.micro|0)!==0?h('span',{text:'MICRO '+(cs.micro>0?'+':'')+cs.micro}):null,
       nlk?h('span',{text:nlk+' P-LOCK'+(nlk>1?'S':'')}):null]
     :[h('b',{text:'T'+(ti+1)+' '+trackLabel(ti)}),h('span',{text:'tap a lit trig to see its settings'})]);
-  return h('div',{class:'plate seqtop'},keys,head,g,pages,lenRow);}
+  return h('div',{class:'plate seqtop'},keys,head,g,(npg>1||W>16)?pages:null,lenRow);}
 R.seq=function(){
   killStepPops();const root=$('#s-seq');root.replaceChildren();const t=trk(),pat=curPat()[U.tr];
   GR.growRow(pat,Math.ceil(t.len/16)*16);
@@ -2671,8 +2763,23 @@ R.seq=function(){
   const body=h('div',{class:'sbody'},U.seqTab==='step'?seqEditor(pat):U.seqTab==='snd'?seqSound(pat,t):U.seqTab==='gen'?h('div',{class:'tgen'},tl.gen,h('div',{class:'tgrp'},euclRow(pat,t))):h('div',{class:'tedit'},tl.edit));
   const panel=h('div',{class:'plate seqpanel'},h('div',{class:'row nw stabs',style:'gap:4px'},chipRow(tn,i=>U.seqTab===tabs[i],i=>{U.seqTab=tabs[i];R.seq()},'grow')),body);
   const sg=seqGrid();if(isLandPhone())sg.append(fsEnc(pat,t));
-  root.append(sg,panel);
+  root.append(sg,panel);/* the map sits under the panel, on TRIG only, so the knobs of the other tabs stay right under the trigs */
+  if(!isLand()&&U.seqTab==='step')root.append(patMap());
 };
+/* PATTERN MAP: 16 tracks x first 16 steps of the open page, read at a glance. A tap picks the track. The playhead rides on updatePlayhead */
+function patMap(){
+  const Pj=P(),pats=curPat(),off=(U.gOff||0)*16,rows=[],cells=[];
+  const anyS=Pj.tracks.some(x=>x.solo);
+  const scr=h('div',{class:'scr'},Pj.tracks.map((tr,k)=>{
+    const r=pats[k],cs=[];
+    for(let s=0;s<16;s++){const i=off+s,st=r[i],on=st&&st.on&&i<tr.len;cs.push(h('b',{class:(on?'o':(s%4===0?'q':''))+(i>=tr.len?' x':'')}))}
+    cells.push(cs);
+    const mu=tr.mute||(anyS&&!tr.solo);
+    return h('div',{class:'mr'+(k===U.tr?' sel':'')+(mu?' mu':''),'data-k':k},h('i',{text:String(k+1)}),cs)}));
+  scr.addEventListener('click',e=>{const rc=scr.getBoundingClientRect(),k=Math.min(15,Math.max(0,Math.floor((e.clientY-rc.top-6)/((rc.height-12)/16))));if(k!==U.tr){U.tr=k;U.step=-1;vib(6);R.seq()}});
+  U.pmap={cells,off,prev:new Array(16).fill(-1)};
+  return h('div',{class:'pmap','aria-label':'Pattern map'},h('span',{class:'pt',text:'PATTERN MAP'}),scr);
+}
 /* phone held sideways: the sound knobs of the current track in a column at the right, always in reach (p-lock aware on SEQ) */
 function fsEncParts(t,st){
   const PG=pagesFor(t.engine);if(U.page>=PG.length)U.page=0;const pn=U.page,defs=pageDefs(t.engine,pn);
@@ -3523,6 +3630,7 @@ function startPreset(i){ensureAudio();GR.loadPreset(i);resetAfterLoad();dirty();
 function updatePlayhead(pg){
   const t=trk();
   if(U.tab==='seq'){
+    const pm=U.pmap;if(pm&&pm.cells[0]&&pm.cells[0][0].isConnected){const Tk=P().tracks;for(let k=0;k<16;k++){const ln=Tk[k].len,pos=pg>=0?pg%ln-pm.off:-1,p=pos>=0&&pos<16?pos:-1;if(p!==pm.prev[k]){if(pm.prev[k]>=0)pm.cells[k][pm.prev[k]].classList.remove('ph');if(p>=0)pm.cells[k][p].classList.add('ph');pm.prev[k]=p}}}
     const Tk=P().tracks;document.querySelectorAll('.gview .gc').forEach(b=>b.classList.toggle('now',pg>=0&&+b.dataset.i===pg%Tk[+b.dataset.t].len));
     if(pg>=0&&U.gFollow&&!U.ptrDown){const C=$('#s-seq .gview')?+$('#s-seq .gview').style.getPropertyValue('--c'):0,ml=t.len;if(C&&ml>C){const p=Math.floor((pg%ml)/C);if(p!==(U.gOff||0)){U.gOff=p;R.seq();return}}}
   }

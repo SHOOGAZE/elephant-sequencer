@@ -1117,7 +1117,7 @@ body.simple .ptabs .chip:nth-child(n+3), body.simple .stpop .spp:last-child{disp
 body.seqonly .nav button[data-tab="play"]{display:none!important}
 body.simple .nav{grid-template-columns:repeat(4,1fr)}
 body.seqonly .nav{grid-template-columns:repeat(3,1fr)}
-body.simple.fs.fsrail .nav, body.simple .nav.rail{grid-template-columns:none}
+body.simple.fs.fsrail .nav{grid-template-columns:none}
 .mixfx{margin-top:10px}
 
 /* seating: displays sit in a double rim, main buttons catch a thin light on top */

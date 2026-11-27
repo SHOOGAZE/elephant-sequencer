@@ -6,38 +6,23 @@ A pocket sampler groovebox that runs in the browser: 16 pads, a step sequencer w
 
 ## Screenshots
 
-Phone held sideways (the main way to play): PADS, SEQ, SAMPLE and MIX, the menu drawer, and the same layout on a tablet. One button row sits on top of every tab, so the screen never jumps when you change tabs.
+Black-and-white hardware look: raised keys, lit pads in milky white, a dot-matrix display. Phone upright (pads, sequencer with the pattern map, sample, mixer), phone sideways, and a tablet in both orientations.
 
 <p>
-  <img src="screenshots/01-pads-landscape.png" width="49%" alt="Pads: big pads, encoders and the master section">
-  <img src="screenshots/02-sequencer-landscape.png" width="49%" alt="Sequencer: 32 steps at once, track keys, length and velocity">
+  <img src="screenshots/pads-portrait.png" width="24%" alt="Pads, portrait">
+  <img src="screenshots/sequencer-portrait.png" width="24%" alt="Sequencer with the pattern map under the steps">
+  <img src="screenshots/sample-portrait.png" width="24%" alt="Sample, portrait">
+  <img src="screenshots/mixer-portrait.png" width="24%" alt="Mixer, portrait">
 </p>
 <p>
-  <img src="screenshots/03-sample-wave-landscape.png" width="49%" alt="Sample: detailed wave with ruler, pinch to zoom, and knobs">
-  <img src="screenshots/04-mixer-landscape.png" width="49%" alt="Mixer on a tablet: all 16 channels in two rows, master on the left">
+  <img src="screenshots/sequencer-landscape.png" width="49%" alt="Phone held sideways: 32 steps, track keys, length and velocity">
+  <img src="screenshots/tablet-landscape.png" width="49%" alt="Tablet, landscape: mixer with all 16 channels">
 </p>
 <p>
-  <img src="screenshots/07-menu-landscape.png" width="49%" alt="Phone held sideways: menu drawer with BPM, pattern, undo and the tabs">
-  <img src="screenshots/06-sequencer-tablet.png" width="49%" alt="Sequencer on a tablet">
-  <img src="screenshots/15-desktop-pads.png" width="49%" alt="Desktop: header bar with transport and menu, tabs in the rail">
+  <img src="screenshots/tablet-portrait.png" width="40%" alt="Tablet, portrait">
 </p>
 
-Phone upright: PADS, SEQ, SAMPLE with its filter page, the wave pool, MIX, FX and the ≡ system page. Transport and tab bar stay in place, the screen scrolls.
-
-<p>
-  <img src="screenshots/05-pads-portrait.png" width="24%" alt="Pads, portrait">
-  <img src="screenshots/08-sequencer-portrait.png" width="24%" alt="Sequencer, portrait">
-  <img src="screenshots/09-sample-portrait.png" width="24%" alt="Sample, portrait">
-  <img src="screenshots/13-sample-filter-portrait.png" width="24%" alt="Sample filter page, portrait">
-</p>
-<p>
-  <img src="screenshots/12-wave-portrait.png" width="24%" alt="Wave pool, portrait">
-  <img src="screenshots/10-mixer-portrait.png" width="24%" alt="Mixer, portrait">
-  <img src="screenshots/11-fx-portrait.png" width="24%" alt="FX, portrait">
-  <img src="screenshots/14-system-portrait.png" width="24%" alt="System, portrait">
-</p>
-
-The screenshots are made with Chromium at 2x (`python3 tools/shots.py`). The app uses system fonts only and makes no network requests.
+Tap the BPM number in the header to type a tempo. The screenshots are made with Chromium at 2x (`python3 tools/shots.py`). The app uses system fonts only and makes no network requests.
 
 ## Features
 

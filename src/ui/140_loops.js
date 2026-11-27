@@ -2,6 +2,7 @@
 function updatePlayhead(pg){
   const t=trk();
   if(U.tab==='seq'){
+    const pm=U.pmap;if(pm&&pm.cells[0]&&pm.cells[0][0].isConnected){const Tk=P().tracks;for(let k=0;k<16;k++){const ln=Tk[k].len,pos=pg>=0?pg%ln-pm.off:-1,p=pos>=0&&pos<16?pos:-1;if(p!==pm.prev[k]){if(pm.prev[k]>=0)pm.cells[k][pm.prev[k]].classList.remove('ph');if(p>=0)pm.cells[k][p].classList.add('ph');pm.prev[k]=p}}}
     const Tk=P().tracks;document.querySelectorAll('.gview .gc').forEach(b=>b.classList.toggle('now',pg>=0&&+b.dataset.i===pg%Tk[+b.dataset.t].len));
     if(pg>=0&&U.gFollow&&!U.ptrDown){const C=$('#s-seq .gview')?+$('#s-seq .gview').style.getPropertyValue('--c'):0,ml=t.len;if(C&&ml>C){const p=Math.floor((pg%ml)/C);if(p!==(U.gOff||0)){U.gOff=p;R.seq();return}}}
   }

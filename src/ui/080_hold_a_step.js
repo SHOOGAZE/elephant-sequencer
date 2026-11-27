@@ -105,7 +105,7 @@ function seqGrid(){
       (cs.micro|0)!==0?h('span',{text:'MICRO '+(cs.micro>0?'+':'')+cs.micro}):null,
       nlk?h('span',{text:nlk+' P-LOCK'+(nlk>1?'S':'')}):null]
     :[h('b',{text:'T'+(ti+1)+' '+trackLabel(ti)}),h('span',{text:'tap a lit trig to see its settings'})]);
-  return h('div',{class:'plate seqtop'},keys,head,g,pages,lenRow);}
+  return h('div',{class:'plate seqtop'},keys,head,g,(npg>1||W>16)?pages:null,lenRow);}
 R.seq=function(){
   killStepPops();const root=$('#s-seq');root.replaceChildren();const t=trk(),pat=curPat()[U.tr];
   GR.growRow(pat,Math.ceil(t.len/16)*16);
@@ -115,8 +115,23 @@ R.seq=function(){
   const body=h('div',{class:'sbody'},U.seqTab==='step'?seqEditor(pat):U.seqTab==='snd'?seqSound(pat,t):U.seqTab==='gen'?h('div',{class:'tgen'},tl.gen,h('div',{class:'tgrp'},euclRow(pat,t))):h('div',{class:'tedit'},tl.edit));
   const panel=h('div',{class:'plate seqpanel'},h('div',{class:'row nw stabs',style:'gap:4px'},chipRow(tn,i=>U.seqTab===tabs[i],i=>{U.seqTab=tabs[i];R.seq()},'grow')),body);
   const sg=seqGrid();if(isLandPhone())sg.append(fsEnc(pat,t));
-  root.append(sg,panel);
+  root.append(sg,panel);/* the map sits under the panel, on TRIG only, so the knobs of the other tabs stay right under the trigs */
+  if(!isLand()&&U.seqTab==='step')root.append(patMap());
 };
+/* PATTERN MAP: 16 tracks x first 16 steps of the open page, read at a glance. A tap picks the track. The playhead rides on updatePlayhead */
+function patMap(){
+  const Pj=P(),pats=curPat(),off=(U.gOff||0)*16,rows=[],cells=[];
+  const anyS=Pj.tracks.some(x=>x.solo);
+  const scr=h('div',{class:'scr'},Pj.tracks.map((tr,k)=>{
+    const r=pats[k],cs=[];
+    for(let s=0;s<16;s++){const i=off+s,st=r[i],on=st&&st.on&&i<tr.len;cs.push(h('b',{class:(on?'o':(s%4===0?'q':''))+(i>=tr.len?' x':'')}))}
+    cells.push(cs);
+    const mu=tr.mute||(anyS&&!tr.solo);
+    return h('div',{class:'mr'+(k===U.tr?' sel':'')+(mu?' mu':''),'data-k':k},h('i',{text:String(k+1)}),cs)}));
+  scr.addEventListener('click',e=>{const rc=scr.getBoundingClientRect(),k=Math.min(15,Math.max(0,Math.floor((e.clientY-rc.top-6)/((rc.height-12)/16))));if(k!==U.tr){U.tr=k;U.step=-1;vib(6);R.seq()}});
+  U.pmap={cells,off,prev:new Array(16).fill(-1)};
+  return h('div',{class:'pmap','aria-label':'Pattern map'},h('span',{class:'pt',text:'PATTERN MAP'}),scr);
+}
 /* phone held sideways: the sound knobs of the current track in a column at the right, always in reach (p-lock aware on SEQ) */
 function fsEncParts(t,st){
   const PG=pagesFor(t.engine);if(U.page>=PG.length)U.page=0;const pn=U.page,defs=pageDefs(t.engine,pn);

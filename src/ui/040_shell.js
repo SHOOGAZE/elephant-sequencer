@@ -19,17 +19,18 @@ let btnPlay,btnRec,btnFill,btnMet,bpmNum,scope,sc2,anBuf;
 function buildShell(){
   applyUi();const app=$('#app');app.replaceChildren();
   btnPlay=h('button',{class:'btn',id:'btnplay',text:'PLAY',onclick:playToggle});
-  btnRec=h('button',{class:'btn',text:'REC',onclick:()=>{A.rec=!A.rec;syncTransport();vib(10)}});
+  btnRec=h('button',{class:'btn rec',text:'REC',onclick:()=>{A.rec=!A.rec;syncTransport();vib(10)}});
   btnFill=h('button',{class:'btn tx',text:'FILL'});
   btnMet=h('button',{class:'btn tx',text:'MET','aria-label':'Metronome',onclick:()=>{A.metro=!A.metro;syncTransport();vib(10);toast(A.metro?'METRONOME ON':'METRONOME OFF')}});
   const fon=()=>{A.fill=true;btnFill.classList.add('on')},foff=()=>{A.fill=false;btnFill.classList.remove('on')};
   btnFill.addEventListener('pointerdown',e=>{e.preventDefault();fon()});
   ['pointerup','pointercancel','pointerleave'].forEach(n=>btnFill.addEventListener(n,foff));
-  bpmNum=h('div',{},h('span',{id:'bpmv'}),h('small',{text:'BPM'}));
-  let bd=false,bx=0,b0=0;
-  bpmNum.addEventListener('pointerdown',e=>{bd=true;bx=e.clientX;b0=P().bpm;try{bpmNum.setPointerCapture(e.pointerId)}catch(x){}});
-  bpmNum.addEventListener('pointermove',e=>{if(bd)setBpm(b0+(e.clientX-bx)/4)});
-  bpmNum.addEventListener('pointerup',()=>{bd=false});bpmNum.addEventListener('pointercancel',()=>{bd=false});
+  bpmNum=h('div',{},h('span',{id:'bpmv',class:'qt'}),h('small',{text:'BPM'}));
+  let bd=false,bx=0,b0=0,bm=false;
+  /* drag sideways to change, tap to type the value */
+  bpmNum.addEventListener('pointerdown',e=>{bd=true;bm=false;bx=e.clientX;b0=P().bpm;try{bpmNum.setPointerCapture(e.pointerId)}catch(x){}});
+  bpmNum.addEventListener('pointermove',e=>{if(!bd)return;if(Math.abs(e.clientX-bx)>5)bm=true;if(bm)setBpm(b0+(e.clientX-bx)/4)});
+  bpmNum.addEventListener('pointerup',()=>{const tap=bd&&!bm;bd=false;if(tap)quickNum(bpmNum,P().bpm,50,220,setBpm)});bpmNum.addEventListener('pointercancel',()=>{bd=false});
   scope=h('canvas');sc2=scope.getContext('2d');
   const top=h('div',{class:'top'},
     h('div',{class:'brandrow'},h('div',{class:'logo',text:'ELEPHANT'}),h('button',{class:'btn tsys','aria-label':'Menu: system settings',onclick:()=>{if(U.tab==='sys')go(U.backTab&&U.backTab!=='sys'?U.backTab:'play');else{U.backTab=U.tab;go('sys')}}},h('i'),h('i'),h('i'),h('span',{text:'SYS'}))),
