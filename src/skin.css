@@ -73,3 +73,4 @@ body{background:linear-gradient(#141417,#0b0b0d 360px) no-repeat #0b0b0d}
 /* phone portrait: the STEP hint repeats the first-run tip, so the PATTERN MAP gets its room */
 @media (max-aspect-ratio:1/1) and (max-width:600px){.seqpanel .shint{display:none}}
 .btn.rec,.fsrec{color:#ff6a5a}
+a.chip{text-decoration:none;display:flex;align-items:center;justify-content:center}

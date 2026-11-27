@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Menu block with links to the other two apps of the family.
+
 - REC is red, like in GRAINS and BEHEMOTH.
 - Family skin (black and white): raised keys, recessed plates, dot-matrix glass. Pads, tempo keys, tabs, mixer buttons and menus share one key language: raised at rest, dark with a light ring when chosen, milky when lit.
 - PATTERN MAP under the trigs on SEQ (phone portrait, TRIG tab): all 16 tracks of the pattern at a glance with a running playhead; tap a row to pick the track. The lone PAGE row is hidden at 16 steps.

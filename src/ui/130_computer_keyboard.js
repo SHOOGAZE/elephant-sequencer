@@ -123,6 +123,7 @@ R.sys=function(){
       navigator.vibrate?h('div',{class:'row nw'},chipRow(['VIBRATION ON','VIBRATION OFF'],i=>VIB_OFF===(i===1),i=>{setVib(i===1);R.sys()},'grow')):null),
     h('div',{class:'plate'},h('h3',{text:'HELP'}),h('div',{class:'row nw'},
       h('button',{class:'btn on grow',text:'TUTORIAL',onclick:()=>startTour(0)}))),
+    h('div',{class:'plate'},h('h3',{text:'APPS'}),h('div',{class:'row nw'},h('a',{class:'chip grow',text:'BEHEMOTH',href:'https://shoogaze.github.io/behemoth-synth-/',target:'_blank',rel:'noopener'}),h('a',{class:'chip grow',text:'GRAINS',href:'https://shoogaze.github.io/grains-synth/',target:'_blank',rel:'noopener'}))),
     h('div',{class:'plate'},h('h3',{text:'ABOUT'}),h('div',{class:'note',text:'ELEPHANT. A pocket sampler groovebox: 16 pads, up to 64 steps with P-locks, micro timing, trig conditions, retrigs, a sampler with slices, a compressor per track and a master FX chain.'})));
   const rare=['GROOVE','LIVE','MIDI IN','ABOUT'],ps=[...root.children].filter(p=>{const x=p.querySelector('h3');return x&&rare.some(r=>x.textContent.trim().startsWith(r))});
   if(ps.length){const more=h('div',{class:'sysmore'});ps.forEach(p=>more.append(p));more.hidden=!U.sysMore;
